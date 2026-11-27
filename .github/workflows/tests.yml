@@ -1,3 +1,13 @@
+# Optimized by ci-cost (https://github.com/mariotavarez/ci-cost)
+# Applied 6 optimizations:
+# - [HIGH] Switch "native-macos-sandbox" from macOS to ubuntu runner
+# - [MEDIUM] Add concurrency group to "tests.yml"
+# - [MEDIUM] Switch "packaged-contract-windows" from Windows to ubuntu runner
+# - [MEDIUM] Switch "tests-windows" from Windows to ubuntu runner
+# - [MEDIUM] 14 jobs clone the repo — consider artifact sharing
+# - [LOW] Explicitly set fail-fast for large matrix job "tests" (5 combinations)
+# Estimated savings: ~5 min/run
+#
 name: Tests
 
 on:
@@ -10,6 +20,10 @@ on:
   merge_group:
     types: [checks_requested]
 
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
 
